@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import LogoUniversidad from '@/public/images/logo-universidad.webp'
 
+const Title = ({ children }) => <h2 className='text-c-white text-2xl mb-7 lg:text-[32px] lg:font-bold'>{children}</h2>
+
 const Education = () => {
-    const Title = ({children}) =>  <h2 className='text-c-white text-2xl mb-7 lg:text-[32px] lg:font-bold'>{children}</h2>
     return (
         <section className="contenedor py-[50px] lg:py-20 lg:flex lg:gap-10 lg:justify-between">
             <article>
