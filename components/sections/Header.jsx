@@ -5,8 +5,9 @@ import RedesItem from '../ui/RedesItem'
 import { IconNextjs, IconReactjs, IconTailwindCSS } from '@/helpers/icons.js'
 import styles from '@/styles/Header.module.css'
 
+const Etiqueta = ({ children }) => <span className='inline-flex items-center justify-center gap-1 bg-c-marino-claro border border-c-marino-line rounded px-1 mx-1 text-base text-c-white'>{children}</span>
+
 const Header = () => {
-  const Etiqueta = ({ children }) => <span className='inline-flex items-center justify-center gap-1 bg-c-marino-claro border border-c-marino-line rounded px-1 mx-1 text-base text-c-white'>{children}</span>
   return (
     <header className="contenedor pt-20 pb-[50px] lg:py-20 lg:flex lg:justify-between">
       <div className='lg:w-auto lg:order-2 lg:flex lg:items-center lg:justify-center lg:flex-shrink-0 relative'>

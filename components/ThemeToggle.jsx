@@ -1,33 +1,51 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+const THEME_CHANGE_EVENT = "theme-change";
+
+function subscribeToTheme(onChange) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+  };
+}
+
+function getThemeSnapshot() {
+  return localStorage.getItem("theme") || "light";
+}
+
+function getServerThemeSnapshot() {
+  return null;
+}
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState("light"); // Estado por defecto
-  const [isMounted, setIsMounted] = useState(false); // Estado para evitar el error de hidratación
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   useEffect(() => {
-    setIsMounted(true); // Marcamos como montado
-    const savedTheme = localStorage.getItem("theme") || "light";
-    setTheme(savedTheme);
-  }, []);
-
-  useEffect(() => {
-    if (!isMounted) return; // Evitamos aplicar el tema antes de la hidratación
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+    if (theme !== null) {
+      document.documentElement.classList.toggle("dark", theme === "dark");
     }
-    localStorage.setItem("theme", theme);
-  }, [theme, isMounted]);
+  }, [theme]);
 
-  if (!isMounted) return null; // Evitamos el error de hidratación
+  if (theme === null) return null;
+
+  const toggleTheme = () => {
+    localStorage.setItem("theme", theme === "dark" ? "light" : "dark");
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+  };
 
   return (
     <button
       className="fixed top-4 right-4 bg-gray-200 dark:bg-gray-800 px-4 py-2 rounded"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={toggleTheme}
     >
       {theme === "dark" ? "Modo Claro" : "Modo Oscuro"}
     </button>
